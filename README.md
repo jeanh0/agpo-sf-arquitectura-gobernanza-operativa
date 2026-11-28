@@ -40,16 +40,16 @@ El presente documento establece una arquitectura completa de gobernanza, captura
 
 Esta arquitectura invierte el orden tradicional de trabajo: primero se diseña el control lógico del dato; después se estructura el enrutamiento y la automatización; al final se analiza.
 
-**Principio 1 — Gobernanza en el punto de origen: Ningún dato entra a las bases madre sin pasar por catálogos cerrados (listas desplegables), tipado estricto y reglas de validación. Se elimina la limpieza posterior porque se impide el error en la captura.
+* **Principio 1 — Gobernanza en el punto de origen: Ningún dato entra a las bases madre sin pasar por catálogos cerrados (listas desplegables), tipado estricto y reglas de validación. Se elimina la limpieza posterior porque se impide el error en la captura.
 
-**Principio 2 — Escalabilidad horizontal por frentes (Multi-Madre + Enrutador): El crecimiento no se resuelve haciendo un archivo gigante, sino dividiendo la recepción en múltiples bases madre por unidad o canal, conectadas a un concentrador que enruta cada registro hacia bases secundarias por sector o zona.
+* **Principio 2 — Escalabilidad horizontal por frentes (Multi-Madre + Enrutador): El crecimiento no se resuelve haciendo un archivo gigante, sino dividiendo la recepción en múltiples bases madre por unidad o canal, conectadas a un concentrador que enruta cada registro hacia bases secundarias por sector o zona.
 
-**Principio 3 — Separación entre operación viva e historial: Una base operativa no es una bodega de archivo muerto. Solo los registros activos o dentro de una ventana temporal definida permanecen en memoria activa.
+* **Principio 3 — Separación entre operación viva e historial: Una base operativa no es una bodega de archivo muerto. Solo los registros activos o dentro de una ventana temporal definida permanecen en memoria activa.
 
-**Principio 4 — Aislamiento por perfil (Segmentación): Ningún usuario operativo consulta directamente las bases madre ni el concentrador. Cada responsable interactúa exclusivamente con la base secundaria de su sector o con su vista satélite individual.
+* **Principio 4 — Aislamiento por perfil (Segmentación): Ningún usuario operativo consulta directamente las bases madre ni el concentrador. Cada responsable interactúa exclusivamente con la base secundaria de su sector o con su vista satélite individual.
 
 
-**Principio 5 — Gestión por excepción y análisis con IA: El sistema evalúa cada registro contra los umbrales definidos para disparar alertas al instante, mientras la IA opera sobre datos limpios y consolidados para diagnosticar causas raíz.
+* **Principio 5 — Gestión por excepción y análisis con IA: El sistema evalúa cada registro contra los umbrales definidos para disparar alertas al instante, mientras la IA opera sobre datos limpios y consolidados para diagnosticar causas raíz.
 
 ## 3. Topología Modular y Escalabilidad Multi-Madre con Enrutamiento
 
