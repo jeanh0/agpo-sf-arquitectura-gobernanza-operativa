@@ -141,7 +141,7 @@ Esta sección especifica los entregables técnicos necesarios para que el depart
    * Implementar `ARRAYFORMULA` en la fila 2 para calcular automáticamente `Tiempo_Transcurrido`, `SLA_Limite` y `Semaforo_Estado`:
 ```excel
 
-=ARRAYFORMULA(SI(A2:A=""; ""; SI(M2:M="CERRADO"; "CERRADO"; SI((AHORA()-B2:B)*24 > BUSCARV(F2:F; CAT_MAESTRO!D:E; 2; FALSO); "ROJO"; "VERDE"))))
+* **( =ARRAYFORMULA(SI(A2:A=""; ""; SI(M2:M="CERRADO"; "CERRADO"; SI((AHORA()-B2:B)*24 > BUSCARV(F2:F; CAT_MAESTRO!D:E; 2; FALSO); "ROJO"; "VERDE")))) )
 
 ###- 3. Configurar el Script Concentrador-Enrutador (consolidarYEnrutarDatos): Programar ejecución cada 10 o 15 minutos (o por disparador de cambio). El script lee los IDs de las Bases Madre desde CONFIG_SISTEMA, extrae en memoria (getValues()) los registros nuevos o modificados desde Ultima_Sincronizacion, escribe el bloque consolidado en HUB_CENTRAL validando ID_Registro para evitar duplicados, y agrupa las filas por Sector/Zona para escribir cada subconjunto en su Base Secundaria mediante actualización por lotes (setValues()).
 
