@@ -145,19 +145,19 @@ Esta sección especifica los entregables técnicos necesarios para que el depart
 - 3. Configurar el Script Concentrador-Enrutador (consolidarYEnrutarDatos): Programar ejecución cada 10 o 15 minutos (o por disparador de cambio). El script lee los IDs de las Bases Madre desde CONFIG_SISTEMA, extrae en memoria (getValues()) los registros nuevos o modificados desde Ultima_Sincronizacion, escribe el bloque consolidado en HUB_CENTRAL validando ID_Registro para evitar duplicados, y agrupa las filas por Sector/Zona para escribir cada subconjunto en su Base Secundaria mediante actualización por lotes (setValues()).
 
 
-## 5.3 Paso 2: Configuración de Disparadores de Ingesta y Validación
+### 5.3 Paso 2: Configuración de Disparadores de Ingesta y Validación
 
 **1. Formularios de Captura: Vincular cada formulario de unidad operativa a su respectiva Base Madre (BM_01, BM_02, etc.). Sincronizar sus listas desplegables semanalmente desde CAT_MAESTRO.
 
 **2. Script de Indexación de Correo (ingestarCorreosPorFrente): Ejecutar mediante trigger cada 5 minutos. Lee hilos con etiquetas asignadas por frente (label:INGESTA_BM01, label:INGESTA_BM02), extrae pares clave-valor mediante expresiones regulares, valida cada campo contra CAT_MAESTRO e inserta en la Base Madre correspondiente. Los mensajes con valores fuera de catálogo se envían a CUARENTENA_DATOS y devuelven acuse de error al remitente.
 
-## 5.4 Paso 3: Implementación del Módulo de Archivador Histórico (Cron Job)
+### 5.4 Paso 3: Implementación del Módulo de Archivador Histórico (Cron Job)
 
 **1. Crear función archivarRegistrosGlobales() asociada a un trigger semanal (domingos 02:00 AM).
 
 **2. Recorrer cada Base Madre (BM_01 ... BM_N), el HUB_CENTRAL y cada Base Secundaria, filtrando en memoria los registros con Estatus == 'CERRADO' y antigüedad mayor a DIAS_RETENCION. Copiar las filas cerradas desde el HUB_CENTRAL hacia HISTORICO_ANUAL (verificando conteo exacto), purgar las filas archivadas de las bases activas en una sola operación de escritura por archivo y registrar métricas en LOG_EJECUCION.
 
-## 5.5 Paso 4: Despliegue de Bases Secundarias y Vistas Satélite Segmentadas
+### 5.5 Paso 4: Despliegue de Bases Secundarias y Vistas Satélite Segmentadas
 
 **1. Bases Secundarias por Sector: Cada Base Secundaria recibe directamente las filas enrutadas desde el HUB_CENTRAL pertenecientes a su sector, incluyendo indicadores locales y tablas dinámicas de control regional.
 
@@ -165,14 +165,14 @@ Esta sección especifica los entregables técnicos necesarios para que el depart
 
 =QUERY(IMPORTRANGE("URL_BASE_SECUNDARIA_SECTOR"; "DATA_SECTOR!A1:P"); "SELECT Col1, Col2, Col4, Col5, Col6, Col8, Col11, Col13 WHERE Col4 = '" & B1 & "' ORDER BY Col2 DESC"; 1)
 
-## 5.6 Paso 5: Configuración del Motor de Alertas y Corte Ejecutivo con IA
+### 5.6 Paso 5: Configuración del Motor de Alertas y Corte Ejecutivo con IA
 
 **1. Motor de Alertas (evaluarUmbralesYAlertar): Ejecutado tras cada ciclo de consolidación en el HUB_CENTRAL con bloqueo de concurrencia (LockService.getScriptLock()). Filtra registros con Semaforo_Estado == 'ROJO' y Flag_Alerta_Enviada == FALSE, envía correo al gerente responsable y al líder de sector con el ID_Registro y enlace a su vista, y actualiza Flag_Alerta_Enviada = TRUE.
 
 
 **2. Capa Analítica de IA (Corte Ejecutivo Diario): Acción programada diaria a las 07:30 AM conectada a la pestaña de métricas consolidadas del HUB_CENTRAL. Genera el resumen comparativo entre sectores y bases madre, detecta cuellos de botella emergentes y entrega el boletín ejecutivo listo para distribución directiva.
 
-## 6. Cronograma y Tiempos Esperados de Implementación
+### 6. Cronograma y Tiempos Esperados de Implementación
 
 El despliegue completo desde cero hasta operación estabilizada requiere 3 semanas (15 días hábiles), sin detener la operación vigente:
 
@@ -196,7 +196,7 @@ El despliegue completo desde cero hasta operación estabilizada requiere 3 seman
 | (Go-Live) | y gerentes (15 min) y arranque oficial con |   | hábiles |
 |   | monitoreo de LOG_EJECUCION. |   |   |
 
-## 7. Análisis de Costo-Beneficio
+### 7. Análisis de Costo-Beneficio
 
 Comparativa proyectada para una operación escalable de 200+ gerentes, múltiples frentes de captura y un flujo de 3,000 a 15,000 registros mensuales:
 
@@ -231,7 +231,7 @@ Comparativa proyectada para una operación escalable de 200+ gerentes, múltiple
 |   |   | alertas instantáneas + | inmediata de desvíos. |
 |   |   | diagnóstico diario por IA. |   |
 
-## 8. Matriz de Soluciones ante Fallos Operativos Comunes
+### 8. Matriz de Soluciones ante Fallos Operativos Comunes
 
 | Riesgo / Fallo Potencial Causa Raíz Técnica |   | Solución Implementada en la Arquitectura |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ Comparativa proyectada para una operación escalable de 200+ gerentes, múltiple
 |   | fórmulas. | madre/hub cerrados y vistas de solo lectura |
 |   |   | filtradas por ID_Gerente. |
 
-## 9. Preguntas Frecuentes Resueltas (FAQ Técnico y Directivo)
+### 9. Preguntas Frecuentes Resueltas (FAQ Técnico y Directivo)
 
 ## 1. ¿Qué pasa si el negocio crece al doble o abre nuevas regiones/unidades?
 
@@ -280,7 +280,7 @@ El script de ingesta valida todos los campos contra CAT_MAESTRO antes de escribi
 
 El control humano gobierna los dos extremos de valor: en el diseño de las reglas de dominio (definir catálogos, enrutamiento sectorial, SLAs y umbrales de alerta) y en la toma de decisiones estratégicas a partir del diagnóstico diario que entrega la IA. Se automatiza la captura, la distribución y la vigilancia operativa, no el criterio del negocio.
 
-## 10. Conclusiones
+### 10. Conclusiones
 
 La escalabilidad y confiabilidad de un sistema de información operativo no dependen de comprar la herramienta de visualización más costosa del mercado, sino de diseñar una topología de datos gobernada desde el origen. Un tablero sofisticado alimentado con datos sin curar únicamente acelera la difusión de diagnósticos erróneos; por el contrario, una arquitectura basada en catálogos cerrados, múltiples bases madre especializadas, enrutamiento sectorial y particionamiento por ventana de tiempo permite crecer de forma ordenada, rápida y auditable sin degradar el rendimiento.
 
