@@ -173,116 +173,67 @@ Esta sección especifica los entregables técnicos necesarios para que el depart
 
 * **2. Capa Analítica de IA (Corte Ejecutivo Diario): Acción programada diaria a las 07:30 AM conectada a la pestaña de métricas consolidadas del HUB_CENTRAL. Genera el resumen comparativo entre sectores y bases madre, detecta cuellos de botella emergentes y entrega el boletín ejecutivo listo para distribución directiva.
 
-### 6. Cronograma y Tiempos Esperados de Implementación
+## 6. Cronograma y Tiempos Esperados de Implementación
 
-* ** El despliegue completo desde cero hasta operación estabilizada requiere 3 semanas (15 días hábiles), sin detener la operación vigente:
+El despliegue completo desde cero hasta operación estabilizada requiere **3 semanas (15 días hábiles)**, sin detener la operación vigente:
 
-|   |   | Responsable |   |
-| --- | --- | --- | --- |
-| Fase | Entregables Clave | Principal | Duración |
-| Fase 1: Arquitectura y | Definición de reglas de dominio, catálogos | Arquitecto de | 3 días |
-| Gobernanza | cerrados, mapa de enrutamiento sectorial, | Procesos / Líder | hábiles |
-|   | matriz de SLAs y esquema estándar de | Operativo |   |
-|   | columnas. |   |   |
-| Fase 2: Bases Madre y | Construcción de CAT_MAESTRO, Bases | Ingeniería / TI / | 4 días |
-| Hub Enrutador | Madre (BM_01..N), HUB_CENTRAL, script | Automatización | hábiles |
-|   | de consolidación/enrutamiento y formularios. |   |   |
-| Fase 3: Bases | Despliegue de Bases Secundarias por sector, | Ingeniería / TI | 3 días |
-| Secundarias y | script generador de vistas satélite por |   | hábiles |
-| Satélites | gerente, permisos y archivador histórico. |   |   |
-| Fase 4: Alertas, | Simulación multi-base (15,000 registros), | Arquitectura + TI + | 3 días |
-| Pruebas de Estrés e IA | validación de enrutamiento, calibración de | Usuarios Piloto | hábiles |
-|   | alertas anti-spam y prompt ejecutivo de IA. |   |   |
-| Fase 5: Salida en Vivo | Capacitación breve a responsables de sector | Operación + TI | 2 días |
-| (Go-Live) | y gerentes (15 min) y arranque oficial con |   | hábiles |
-|   | monitoreo de LOG_EJECUCION. |   |   |
+| Fase | Entregables Clave | Responsable Principal | Duración Estimada |
+| :--- | :--- | :--- | :--- |
+| **Fase 1: Arquitectura y Gobernanza** | Definición de reglas de dominio, catálogos cerrados, mapa de enrutamiento sectorial, matriz de SLAs y esquema estándar de columnas. | Arquitecto de Procesos / Líder Operativo | 3 días hábiles |
+| **Fase 2: Bases Madre y Hub Enrutador** | Construcción de `CAT_MAESTRO`, Bases Madre (`BM_01..N`), `HUB_CENTRAL`, script de consolidación/enrutamiento y formularios. | Ingeniería / TI / Automatización | 4 días hábiles |
+| **Fase 3: Bases Secundarias y Satélites** | Despliegue de Bases Secundarias por sector, script generador de vistas satélite por gerente, permisos y archivador histórico. | Ingeniería / TI | 3 días hábiles |
+| **Fase 4: Alertas, Pruebas de Estrés e IA** | Simulación multi-base (15,000 registros), validación de enrutamiento, calibración de alertas anti-spam y prompt ejecutivo de IA. | Arquitectura + TI + Usuarios Piloto | 3 días hábiles |
+| **Fase 5: Salida en Vivo (Go-Live)** | Capacitación breve a responsables de sector y gerentes (15 min) y arranque oficial con monitoreo de `LOG_EJECUCION`. | Operación + TI | 2 días hábiles |
 
-### 7. Análisis de Costo-Beneficio
+---
 
-* **Comparativa proyectada para una operación escalable de 200+ gerentes, múltiples frentes de captura y un flujo de 3,000 a 15,000 registros mensuales:
+## 7. Análisis de Costo-Beneficio
 
-|   | Enfoque Tradicional (BI | Arquitectura AGPO-SF Multi- |   |
-| --- | --- | --- | --- |
-| Dimensión | Robusto + Data | Madre (Workspace + Scripts | Impacto / Beneficio |
-|   | Warehouse) | + IA) |   |
-| Licenciamiento | 200+ licencias BI Pro (~$10– | $0 USD adicionales (utiliza | Ahorro del 100% en |
-| Anual | $14 USD/mes c/u) + costos | cuentas Google Workspace | licencias de |
-|   | de servidor/ETL = $25,000 a | existentes en la organización). | visualización e |
-|   | $40,000 USD/año. |   | infraestructura extra. |
-| Escalabilidad y | Requiere redimensionar | Crece horizontalmente | Escalabilidad modular |
-| Rendimiento | capacidad de servidor o | agregando nuevas Bases | sin costos marginales |
-|   | pagar licencias Premium | Madre o Bases Secundarias | por usuario. |
-|   | cuando crece el volumen de | por sector sin degradar |   |
-|   | consultas. | velocidad. |   |
+Comparativa proyectada para una operación escalable de **200+ gerentes**, múltiples frentes de captura y un flujo de **3,000 a 15,000 registros mensuales**:
 
+| Dimensión | Enfoque Tradicional (BI Robusto + Data Warehouse) | Arquitectura AGPO-SF Multi-Madre (Workspace + Scripts + IA) | Impacto / Beneficio |
+| :--- | :--- | :--- | :--- |
+| **Licenciamiento Anual** | 200+ licencias BI Pro (~$10–$14 USD/mes c/u) + costos de servidor/ETL = **$25,000 a $40,000 USD/año**. | **$0 USD adicionales** (utiliza cuentas Google Workspace existentes en la organización). | Ahorro del **100%** en licencias de visualización e infraestructura extra. |
+| **Escalabilidad y Rendimiento** | Requiere redimensionar capacidad de servidor o pagar licencias Premium cuando crece el volumen de consultas. | Crece horizontalmente agregando nuevas Bases Madre o Bases Secundarias por sector sin degradar velocidad. | Escalabilidad modular sin costos marginales por usuario. |
+| **Tiempo de Implementación** | 10 a 18 semanas (modelado, tuberías ETL, seguridad RLS, diseño visual). | **3 semanas (15 días hábiles)** de principio a fin. | Reducción del **75%** en tiempo de puesta en marcha. |
+| **Mantenimiento Técnico** | Dependencia constante de especialistas BI/SQL para modificar reglas, sectores o métricas. | Altas de nuevos sectores, gerentes o umbrales se gestionan editando filas en `CAT_MAESTRO`. | Autonomía operativa sin cuellos de botella en TI. |
+| **Calidad del Dato y Acción** | Limpieza reactiva posterior; consulta pasiva de tableros. | Curación preventiva en captura + enrutamiento automático + alertas instantáneas + diagnóstico diario por IA. | Reducción **>85%** en retrabajo y detección inmediata de desvíos. |
 
-|   | Enfoque Tradicional (BI | Arquitectura AGPO-SF Multi- |   |
-| --- | --- | --- | --- |
-| Dimensión | Robusto + Data | Madre (Workspace + Scripts | Impacto / Beneficio |
-|   | Warehouse) | + IA) |   |
-| Tiempo de | 10 a 18 semanas (modelado, | 3 semanas (15 días hábiles) | Reducción del 75% en |
-| Implementación | tuberías ETL, seguridad RLS, | de principio a fin. | tiempo de puesta en |
-|   | diseño visual). |   | marcha. |
-| Mantenimiento | Dependencia constante de | Altas de nuevos sectores, | Autonomía operativa |
-| Técnico | especialistas BI/SQL para | gerentes o umbrales se | sin cuellos de botella en |
-|   | modificar reglas, sectores o | gestionan editando filas en | TI. |
-|   | métricas. | CAT_MAESTRO. |   |
-| Calidad del Dato | Limpieza reactiva posterior; | Curación preventiva en captura | Reducción >85% en |
-| y Acción | consulta pasiva de tableros. | + enrutamiento automático + | retrabajo y detección |
-|   |   | alertas instantáneas + | inmediata de desvíos. |
-|   |   | diagnóstico diario por IA. |   |
+---
 
-### 8. Matriz de Soluciones ante Fallos Operativos Comunes
+## 8. Matriz de Soluciones ante Fallos Operativos Comunes
 
-| Riesgo / Fallo Potencial Causa Raíz Técnica |   | Solución Implementada en la Arquitectura |
-| --- | --- | --- |
-| Saturación por | Concentrar toda la captura y | Arquitectura Multi-Madre + Hub Enrutador: |
-| crecimiento del negocio | consultas de la empresa en un | Se dividen las entradas en múltiples Bases |
-|   | único archivo centralizado. | Madre por frente y se reparte la carga hacia |
-|   |   | Bases Secundarias por sector o zona. |
-| Lentitud por | Mantener meses o años de | Particionamiento por ventana móvil: El |
-| acumulación histórica | registros cerrados dentro de las | archivador semanal purga los registros |
-|   | hojas operativas activas. | cerrados fuera de ventana hacia |
-|   |   | HISTORICO_ANUAL, manteniendo cada |
-|   |   | nodo ligero. |
-| Sobrecarga de | Apuntar 200 o más vistas satélite | Cada vista satélite consulta únicamente la |
-| consultas simultáneas | hacia una sola hoja central. | Base Secundaria de su sector (ya filtrada y |
-| (IMPORTRANGE) |   | ligera) o recibe actualización push |
-|   |   | programada desde el concentrador. |
-| Tormenta de correos | Disparadores sin control de estado | Bandera de idempotencia |
-| (Spam de alertas) | ante ediciones repetidas en una | (Flag_Alerta_Enviada) + bloqueo de |
-|   | misma fila. | concurrencia (LockService) para emitir |
-|   |   | exactamente 1 alerta por desviación. |
-| Fuga o alteración de | Permisos compartidos sobre bases | Aislamiento estricto por capas: captura |
-| datos entre áreas | generales o edición libre de | controlada por formularios/correo, bases |
-|   | fórmulas. | madre/hub cerrados y vistas de solo lectura |
-|   |   | filtradas por ID_Gerente. |
+| Riesgo / Fallo Potencial | Causa Raíz Técnica | Solución Implementada en la Arquitectura |
+| :--- | :--- | :--- |
+| **Saturación por crecimiento del negocio** | Concentrar toda la captura y consultas de la empresa en un único archivo centralizado. | **Arquitectura Multi-Madre + Hub Enrutador:** Se dividen las entradas en múltiples Bases Madre por frente y se reparte la carga hacia Bases Secundarias por sector o zona. |
+| **Lentitud por acumulación histórica** | Mantener meses o años de registros cerrados dentro de las hojas operativas activas. | **Particionamiento por ventana móvil:** El archivador semanal purga los registros cerrados fuera de ventana hacia `HISTORICO_ANUAL`, manteniendo cada nodo ligero. |
+| **Sobrecarga de consultas simultáneas (`IMPORTRANGE`)** | Apuntar 200 o más vistas satélite hacia una sola hoja central. | Cada vista satélite consulta únicamente la Base Secundaria de su sector (ya filtrada y ligera) o recibe actualización *push* programada desde el concentrador. |
+| **Tormenta de correos (Spam de alertas)** | Disparadores sin control de estado ante ediciones repetidas en una misma fila. | Bandera de idempotencia (`Flag_Alerta_Enviada`) + bloqueo de concurrencia (`LockService`) para emitir exactamente 1 alerta por desviación. |
+| **Fuga o alteración de datos entre áreas** | Permisos compartidos sobre bases generales o edición libre de fórmulas. | **Aislamiento estricto por capas:** captura controlada por formularios/correo, bases madre/hub cerrados y vistas de solo lectura filtradas por `ID_Gerente`. |
 
-### 9. Preguntas Frecuentes Resueltas (FAQ Técnico y Directivo)
+---
 
-## 1. ¿Qué pasa si el negocio crece al doble o abre nuevas regiones/unidades?
+## 9. Preguntas Frecuentes Resueltas (FAQ)
 
+**1. ¿Qué pasa si el negocio crece al doble o abre nuevas regiones/unidades?**
+La arquitectura está diseñada precisamente para absorber ese crecimiento sin colapsar. Basta con dar de alta una nueva Base Madre para el nuevo frente de captura, registrar las nuevas zonas en `CAT_MAESTRO` para que el Concentrador-Enrutador cree y alimente sus Bases Secundarias correspondientes, y ejecutar el script generador de vistas satélite para los nuevos gerentes. Ningún archivo existente absorbe el peso extra de las nuevas unidades.
 
-* **La arquitectura está diseñada precisamente para absorber ese crecimiento sin colapsar. Basta con dar de alta una nueva Base Madre para el nuevo frente de captura, registrar las nuevas zonas en CAT_MAESTRO para que el Concentrador-Enrutador cree y alimente sus Bases Secundarias correspondientes, y ejecutar el script generador de vistas satélite para los nuevos gerentes. Ningún archivo existente absorbe el peso extra de las nuevas unidades.
+**2. ¿Esta arquitectura reemplaza por completo a Power BI o bases SQL en cualquier escenario?**
+No. En operaciones de altísima frecuencia transaccional (millones de eventos diarios como banca minorista masiva, e-commerce de gran escala o telemetría industrial en tiempo real), un motor SQL dedicado y un BI empresarial siguen siendo el estándar adecuado. Esta arquitectura es la solución óptima para operaciones administrativas, logísticas, comerciales, de calidad, soporte y seguimiento gerencial con flujos de cientos a decenas de miles de registros mensuales donde se busca velocidad, gobernanza y costo marginal cero.
 
-## 2. ¿Esta arquitectura reemplaza por completo a Power BI o bases SQL en cualquier escenario?
+**3. ¿Cómo se evita que se dupliquen registros al consolidar varias Bases Madre en el Concentrador?**
+Cada Base Madre asigna un prefijo único en el `ID_Registro` (ej. `OP-20261128-001`, `COM-20261128-001`) y el `HUB_CENTRAL` valida contra un índice en memoria de IDs ya procesados antes de insertar o actualizar filas, garantizando integridad referencial exacta.
 
-* **No. En operaciones de altísima frecuencia transaccional (millones de eventos diarios como banca minorista masiva, e-commerce de gran escala o telemetría industrial en tiempo real), un motor SQL dedicado y un BI empresarial siguen siendo el estándar adecuado. Esta arquitectura es la solución óptima para operaciones administrativas, logísticas, comerciales, de calidad, soporte y seguimiento gerencial con flujos de cientos a decenas de miles de registros mensuales donde se busca velocidad, gobernanza y costo marginal cero.
+**4. ¿Qué ocurre si un correo de ingesta llega con un sector o categoría mal escritos?**
+El script de ingesta valida todos los campos contra `CAT_MAESTRO` antes de escribir en la Base Madre. Si un dato no coincide con el catálogo cerrado, el registro no contamina la operación: se desvía a la pestaña `CUARENTENA_DATOS` y el sistema responde automáticamente al remitente indicando el campo exacto que debe corregir.
 
-## 3. ¿Cómo se evita que se dupliquen registros al consolidar varias Bases Madre en el Concentrador?
+**5. ¿Dónde reside el control humano y directivo en este modelo?**
+El control humano gobierna los dos extremos de valor: en el diseño de las reglas de dominio (definir catálogos, enrutamiento sectorial, SLAs y umbrales de alerta) y en la toma de decisiones estratégicas a partir del diagnóstico diario que entrega la IA. Se automatiza la captura, la distribución y la vigilancia operativa, no el criterio del negocio.
 
-* **Cada Base Madre asigna un prefijo único en el ID_Registro (ej. OP-20261128-001, COM- 20261128-001) y el HUB_CENTRAL valida contra un índice en memoria de IDs ya procesados antes de insertar o actualizar filas, garantizando integridad referencial exacta.
+---
 
-## 4. ¿Qué ocurre si un correo de ingesta llega con un sector o categoría mal escritos?
+## 10. Conclusiones
 
-* **El script de ingesta valida todos los campos contra CAT_MAESTRO antes de escribir en la Base Madre. Si un dato no coincide con el catálogo cerrado, el registro no contamina la operación: se desvía a la pestaña CUARENTENA_DATOS y el sistema responde automáticamente al remitente indicando el campo exacto que debe corregir.
+La escalabilidad y confiabilidad de un sistema de información operativo no dependen de comprar la herramienta de visualización más costosa del mercado, sino de diseñar una topología de datos gobernada desde el origen. Un tablero sofisticado alimentado con datos sin curar únicamente acelera la difusión de diagnósticos erróneos; por el contrario, una arquitectura basada en catálogos cerrados, múltiples bases madre especializadas, enrutamiento sectorial y particionamiento por ventana de tiempo permite crecer de forma ordenada, rápida y auditable sin degradar el rendimiento.
 
-## 5. ¿Dónde reside el control humano y directivo en este modelo?
-
-* **El control humano gobierna los dos extremos de valor: en el diseño de las reglas de dominio (definir catálogos, enrutamiento sectorial, SLAs y umbrales de alerta) y en la toma de decisiones estratégicas a partir del diagnóstico diario que entrega la IA. Se automatiza la captura, la distribución y la vigilancia operativa, no el criterio del negocio.
-
-### 10. Conclusiones
-
-* **La escalabilidad y confiabilidad de un sistema de información operativo no dependen de comprar la herramienta de visualización más costosa del mercado, sino de diseñar una topología de datos gobernada desde el origen. Un tablero sofisticado alimentado con datos sin curar únicamente acelera la difusión de diagnósticos erróneos; por el contrario, una arquitectura basada en catálogos cerrados, múltiples bases madre especializadas, enrutamiento sectorial y particionamiento por ventana de tiempo permite crecer de forma ordenada, rápida y auditable sin degradar el rendimiento.
-
-* **Al integrar sobre esta base limpia un motor de alertas por excepción y una capa analítica asistida por Inteligencia Artificial, las organizaciones transforman herramientas cotidianas en un sistema nervioso operativo capaz de vigilar procesos en tiempo real, aislar responsabilidades por zona y entregar diagnósticos ejecutivos accionables cada mañana.
+Al integrar sobre esta base limpia un motor de alertas por excepción y una capa analítica asistida por Inteligencia Artificial, las organizaciones superan la etapa del reporte pasivo (*"ver qué pasó ayer"*) para operar bajo un modelo de gestión preventiva y diagnóstico de causa raíz, demostrando que la verdadera ventaja competitiva está en el diseño del proceso y las reglas de control antes de elegir cualquier software.
